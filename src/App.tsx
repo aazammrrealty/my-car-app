@@ -1325,24 +1325,20 @@ export default function App() {
       )}
 
       {/* Privacy & Data Protection Footer Disclaimer */}
-      <footer className="mx-auto max-w-4xl px-4 pt-6 pb-8">
-        <div className="rounded-2xl border border-blue-200 bg-white p-4 shadow-xs text-center space-y-2">
-          <div className="inline-flex items-center gap-1.5 text-sm font-extrabold text-blue-950">
-            <Lock className="h-4 w-4 text-blue-700" />
-            <span>Privacy & Data Protection</span>
-          </div>
-          <p className="text-sm text-slate-700 leading-relaxed">
-            <strong>Disclaimer:</strong> All your car details, documents, RC &amp; license photos, servicing, fuel logs, and driver information are strictly private to your signed-in account and are <strong>never shared with, sold to, or accessible by anyone else</strong>.
-          </p>
+      <footer className="mx-auto max-w-4xl px-4 pt-3 pb-6 text-center">
+        <p className="text-xs text-slate-600 leading-snug inline-flex flex-wrap items-center justify-center gap-x-1.5 gap-y-1">
+          <Lock className="h-3.5 w-3.5 text-blue-700 inline shrink-0" />
+          <span>
+            <strong>Privacy:</strong> Your car, document &amp; driver data is private to your account and never shared with anyone.
+          </span>
           <button
             type="button"
             onClick={() => setShowPrivacyModal(true)}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-blue-50 border border-blue-200 px-4 py-2 text-sm font-bold text-blue-800 hover:bg-blue-100"
+            className="font-bold text-blue-700 underline hover:text-blue-900"
           >
-            <ShieldCheck className="h-4 w-4" />
-            View Privacy &amp; Data Protection Policy
+            Privacy Policy
           </button>
-        </div>
+        </p>
       </footer>
 
       {/* Privacy & Data Protection Policy Modal */}
