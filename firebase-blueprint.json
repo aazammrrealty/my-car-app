@@ -58,6 +58,11 @@
           "description": "PUC expiry date in YYYY-MM-DD format.",
           "maxLength": 20
         },
+        "rcNumber": {
+          "type": "string",
+          "description": "Vehicle Registration Certificate (RC) number.",
+          "maxLength": 60
+        },
         "rcFrontImage": {
           "type": "string",
           "description": "Compressed data URL of the RC front image.",

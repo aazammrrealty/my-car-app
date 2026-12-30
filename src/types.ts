@@ -11,6 +11,7 @@ export interface CarRecord {
   fastagBalance: number;
   pucNumber: string;
   pucExpiryDate: string;
+  rcNumber?: string;
   rcFrontImage: string;
   rcBackImage: string;
   driverName: string;

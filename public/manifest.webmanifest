@@ -4,8 +4,8 @@
   "description": "Complete vehicle details, documents, FASTag balance, servicing & oil change tracker, and driver info.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f8fafc",
-  "theme_color": "#0f172a",
+  "background_color": "#eff6ff",
+  "theme_color": "#1e3a8a",
   "icons": [
     {
       "src": "/logo.png",

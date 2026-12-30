@@ -40,7 +40,7 @@ service cloud.firestore {
         && hasOnlyAllowedFields([
           'ownerId', 'carName', 'plateNumber', 'odometerKm', 'carImage',
           'insurancePolicyNumber', 'insuranceExpiryDate', 'fastagNumber',
-          'fastagBalance', 'pucNumber', 'pucExpiryDate', 'rcFrontImage',
+          'fastagBalance', 'pucNumber', 'pucExpiryDate', 'rcNumber', 'rcFrontImage',
           'rcBackImage', 'driverName', 'driverPhone', 'driverLicenseNumber',
           'driverLicenseExpiryDate', 'driverLicenseImage', 'createdAt', 'updatedAt'
         ])
@@ -57,6 +57,7 @@ service cloud.firestore {
         && isOptionalString(data, 'fastagNumber', 60)
         && isOptionalString(data, 'pucNumber', 60)
         && isOptionalString(data, 'pucExpiryDate', 20)
+        && isOptionalString(data, 'rcNumber', 60)
         && isOptionalString(data, 'rcFrontImage', 300000)
         && isOptionalString(data, 'rcBackImage', 300000)
         && isOptionalString(data, 'driverName', 100)
