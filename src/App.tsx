@@ -28,6 +28,7 @@ import {
   FileText,
   Fuel,
   Gauge,
+  Lock,
   LogIn,
   LogOut,
   Pencil,
@@ -37,6 +38,7 @@ import {
   Trash2,
   User as UserIcon,
   Wrench,
+  X,
 } from 'lucide-react';
 import { auth, db, handleFirestoreError, OperationType } from './firebase';
 import type { CarRecord, FuelLogRecord, ServiceLogRecord } from './types';
@@ -93,6 +95,7 @@ export default function App() {
   const [editingCar, setEditingCar] = useState<CarRecord | null>(null);
   const [showServiceModal, setShowServiceModal] = useState(false);
   const [showFuelModal, setShowFuelModal] = useState(false);
+  const [showPrivacyModal, setShowPrivacyModal] = useState(false);
   const [saving, setSaving] = useState(false);
 
   const [fastagEditCar, setFastagEditCar] = useState<CarRecord | null>(null);
@@ -1262,6 +1265,94 @@ export default function App() {
           title={lightbox.title}
           onClose={() => setLightbox(null)}
         />
+      )}
+
+      {/* Privacy & Data Protection Footer Disclaimer */}
+      <footer className="mx-auto max-w-4xl px-4 pt-6 pb-8">
+        <div className="rounded-2xl border border-blue-200 bg-white p-4 shadow-xs text-center space-y-2">
+          <div className="inline-flex items-center gap-1.5 text-sm font-extrabold text-blue-950">
+            <Lock className="h-4 w-4 text-blue-700" />
+            <span>Privacy & Data Protection</span>
+          </div>
+          <p className="text-sm text-slate-700 leading-relaxed">
+            <strong>Disclaimer:</strong> All your car details, documents, RC &amp; license photos, servicing, fuel logs, and driver information are strictly private to your signed-in account and are <strong>never shared with, sold to, or accessible by anyone else</strong>.
+          </p>
+          <button
+            type="button"
+            onClick={() => setShowPrivacyModal(true)}
+            className="inline-flex items-center gap-1.5 rounded-xl bg-blue-50 border border-blue-200 px-4 py-2 text-sm font-bold text-blue-800 hover:bg-blue-100"
+          >
+            <ShieldCheck className="h-4 w-4" />
+            View Privacy &amp; Data Protection Policy
+          </button>
+        </div>
+      </footer>
+
+      {/* Privacy & Data Protection Policy Modal */}
+      {showPrivacyModal && (
+        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-blue-950/60 p-0 sm:p-4">
+          <div className="flex max-h-[90vh] w-full sm:max-w-lg flex-col rounded-t-2xl sm:rounded-2xl bg-white shadow-2xl border-t-4 sm:border-2 border-yellow-400">
+            <div className="flex items-center justify-between border-b border-blue-100 px-4 py-3.5 bg-blue-900 text-white rounded-t-xl">
+              <div className="flex items-center gap-2">
+                <Lock className="h-5 w-5 text-yellow-400" />
+                <h2 className="text-lg font-extrabold">
+                  Privacy &amp; Data Protection Policy
+                </h2>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowPrivacyModal(false)}
+                className="rounded-full p-1.5 text-white hover:bg-white/20"
+                aria-label="Close"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+            <div className="flex-1 overflow-y-auto p-5 space-y-4 text-base text-slate-700">
+              <div className="rounded-xl bg-blue-50 border border-blue-200 p-3.5">
+                <p className="font-bold text-blue-950">
+                  1. Strictly Private Account Isolation
+                </p>
+                <p className="mt-1 text-sm">
+                  Every vehicle, document number, FASTag balance, servicing record, fuel log, driver detail, and uploaded photo (Car, RC, Driver License) is tied exclusively to your authenticated Google account. No other user can view, edit, or access your records.
+                </p>
+              </div>
+              <div className="rounded-xl bg-blue-50 border border-blue-200 p-3.5">
+                <p className="font-bold text-blue-950">
+                  2. Zero Data Sharing
+                </p>
+                <p className="mt-1 text-sm">
+                  My Car (Aazam MR) never sells, rents, or shares your personal, vehicle, or driver information with any third party, advertiser, or external service.
+                </p>
+              </div>
+              <div className="rounded-xl bg-blue-50 border border-blue-200 p-3.5">
+                <p className="font-bold text-blue-950">
+                  3. Full User Control &amp; Deletion
+                </p>
+                <p className="mt-1 text-sm">
+                  You own your data. You can update or permanently delete any car, uploaded document photo, servicing entry, or fuel log at any time directly from the app.
+                </p>
+              </div>
+              <div className="rounded-xl bg-yellow-50 border border-yellow-300 p-3.5">
+                <p className="font-bold text-blue-950">
+                  4. Encrypted Transmission &amp; Access Rules
+                </p>
+                <p className="mt-1 text-sm">
+                  All connections use HTTPS encryption, and server-enforced database security rules verify your signed-in identity on every read and write request.
+                </p>
+              </div>
+            </div>
+            <div className="border-t border-slate-200 p-4 flex justify-end">
+              <button
+                type="button"
+                onClick={() => setShowPrivacyModal(false)}
+                className="rounded-xl bg-blue-700 px-5 py-2.5 text-base font-bold text-white hover:bg-blue-800"
+              >
+                Got It
+              </button>
+            </div>
+          </div>
+        </div>
       )}
     </div>
   );
