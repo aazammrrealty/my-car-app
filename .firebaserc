@@ -1,0 +1,6 @@
+{
+  "projects": {
+    "default": "winged-earth-7tpdm",
+    "production": "winged-earth-7tpdm"
+  }
+}

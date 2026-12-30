@@ -1,0 +1,227 @@
+{
+  "entities": {
+    "Car": {
+      "title": "Car",
+      "description": "A user's vehicle with documents, FASTag, images, and assigned driver details.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the car owner.",
+          "maxLength": 128
+        },
+        "carName": {
+          "type": "string",
+          "description": "Car make and model name.",
+          "maxLength": 100
+        },
+        "plateNumber": {
+          "type": "string",
+          "description": "Vehicle registration plate number.",
+          "maxLength": 30
+        },
+        "odometerKm": {
+          "type": "number",
+          "description": "Current odometer reading in kilometers."
+        },
+        "carImage": {
+          "type": "string",
+          "description": "Compressed data URL of the car photo.",
+          "maxLength": 250000
+        },
+        "insurancePolicyNumber": {
+          "type": "string",
+          "description": "Insurance policy number.",
+          "maxLength": 80
+        },
+        "insuranceExpiryDate": {
+          "type": "string",
+          "description": "Insurance expiry date in YYYY-MM-DD format.",
+          "maxLength": 20
+        },
+        "fastagNumber": {
+          "type": "string",
+          "description": "Active FASTag ID or tag number.",
+          "maxLength": 60
+        },
+        "fastagBalance": {
+          "type": "number",
+          "description": "Current FASTag balance in INR."
+        },
+        "pucNumber": {
+          "type": "string",
+          "description": "Pollution Under Control certificate number.",
+          "maxLength": 60
+        },
+        "pucExpiryDate": {
+          "type": "string",
+          "description": "PUC expiry date in YYYY-MM-DD format.",
+          "maxLength": 20
+        },
+        "rcFrontImage": {
+          "type": "string",
+          "description": "Compressed data URL of the RC front image.",
+          "maxLength": 250000
+        },
+        "rcBackImage": {
+          "type": "string",
+          "description": "Compressed data URL of the RC back image.",
+          "maxLength": 250000
+        },
+        "driverName": {
+          "type": "string",
+          "description": "Assigned driver full name.",
+          "maxLength": 100
+        },
+        "driverPhone": {
+          "type": "string",
+          "description": "Assigned driver phone number.",
+          "maxLength": 30
+        },
+        "driverLicenseNumber": {
+          "type": "string",
+          "description": "Driver license number.",
+          "maxLength": 60
+        },
+        "driverLicenseExpiryDate": {
+          "type": "string",
+          "description": "Driver license expiry date in YYYY-MM-DD format.",
+          "maxLength": 20
+        },
+        "driverLicenseImage": {
+          "type": "string",
+          "description": "Compressed data URL of the driver license image.",
+          "maxLength": 250000
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "ISO creation timestamp.",
+          "maxLength": 40
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "ISO update timestamp.",
+          "maxLength": 40
+        }
+      },
+      "required": ["ownerId", "carName", "plateNumber"]
+    },
+    "ServiceLog": {
+      "title": "ServiceLog",
+      "description": "A servicing, parts replacement, and oil change record for a car.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the car owner.",
+          "maxLength": 128
+        },
+        "carId": {
+          "type": "string",
+          "description": "Document ID of the associated car.",
+          "maxLength": 128
+        },
+        "serviceDate": {
+          "type": "string",
+          "description": "Service date in YYYY-MM-DD format.",
+          "maxLength": 20
+        },
+        "odometerKm": {
+          "type": "number",
+          "description": "Odometer reading at service in km."
+        },
+        "oilChanged": {
+          "type": "boolean",
+          "description": "Whether engine oil was changed during this service."
+        },
+        "oilChangeKm": {
+          "type": "number",
+          "description": "Odometer reading when oil was changed."
+        },
+        "nextOilChangeKm": {
+          "type": "number",
+          "description": "Recommended odometer reading for next oil change."
+        },
+        "partsReplaced": {
+          "type": "string",
+          "description": "List or description of parts replaced.",
+          "maxLength": 1000
+        },
+        "cost": {
+          "type": "number",
+          "description": "Total servicing and parts cost in INR."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Additional service center or mechanic notes.",
+          "maxLength": 1000
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "ISO creation timestamp.",
+          "maxLength": 40
+        }
+      },
+      "required": ["ownerId", "carId", "serviceDate", "odometerKm", "cost"]
+    },
+    "FuelLog": {
+      "title": "FuelLog",
+      "description": "A fuel recharge record with liters, cost, and odometer reading for mileage tracking.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the car owner.",
+          "maxLength": 128
+        },
+        "carId": {
+          "type": "string",
+          "description": "Document ID of the associated car.",
+          "maxLength": 128
+        },
+        "fillDate": {
+          "type": "string",
+          "description": "Fuel recharge date in YYYY-MM-DD format.",
+          "maxLength": 20
+        },
+        "odometerKm": {
+          "type": "number",
+          "description": "Odometer reading at fuel recharge in km."
+        },
+        "liters": {
+          "type": "number",
+          "description": "Total fuel recharged in liters."
+        },
+        "cost": {
+          "type": "number",
+          "description": "Total fuel cost in INR."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional fuel station or notes.",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "ISO creation timestamp.",
+          "maxLength": 40
+        }
+      },
+      "required": ["ownerId", "carId", "fillDate", "odometerKm", "liters", "cost"]
+    }
+  },
+  "firestore": {
+    "/cars/{carId}": {
+      "schema": "Car",
+      "description": "User-owned vehicles with documents, FASTag, and driver details."
+    },
+    "/serviceLogs/{logId}": {
+      "schema": "ServiceLog",
+      "description": "User-owned servicing, parts replacement, and oil change logs."
+    },
+    "/fuelLogs/{logId}": {
+      "schema": "FuelLog",
+      "description": "User-owned fuel recharge and mileage logs."
+    }
+  }
+}

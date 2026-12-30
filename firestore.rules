@@ -1,0 +1,148 @@
+rules_version = '2';
+
+// Assumed Data Model:
+// - Collection cars/{carId}: ownerId (string <= 128, immutable), carName (string 1..100), plateNumber (string 1..30), odometerKm (number >= 0), carImage (string <= 300000), insurancePolicyNumber (string <= 80), insuranceExpiryDate (string <= 20), fastagNumber (string <= 60), fastagBalance (number), pucNumber (string <= 60), pucExpiryDate (string <= 20), rcFrontImage (string <= 300000), rcBackImage (string <= 300000), driverName (string <= 100), driverPhone (string <= 30), driverLicenseNumber (string <= 60), driverLicenseExpiryDate (string <= 20), driverLicenseImage (string <= 300000), createdAt (string <= 40, immutable), updatedAt (string <= 40)
+// - Collection serviceLogs/{logId}: ownerId (string <= 128, immutable), carId (string <= 128, immutable, owned car), serviceDate (string 1..20), odometerKm (number >= 0), oilChanged (bool), oilChangeKm (number >= 0), nextOilChangeKm (number >= 0), partsReplaced (string <= 1000), cost (number >= 0), notes (string <= 1000), createdAt (string <= 40, immutable)
+// - Collection fuelLogs/{logId}: ownerId (string <= 128, immutable), carId (string <= 128, immutable, owned car), fillDate (string 1..20), odometerKm (number >= 0), liters (number > 0), cost (number >= 0), notes (string <= 500), createdAt (string <= 40, immutable)
+//
+// Access Matrix:
+// - cars/{carId}: get/list/create/update/delete by owner only (ownerId == request.auth.uid)
+// - serviceLogs/{logId}: get/list/create/update/delete by owner only (ownerId == request.auth.uid; create also verifies carId belongs to caller)
+// - fuelLogs/{logId}: get/list/create/update/delete by owner only (ownerId == request.auth.uid; create also verifies carId belongs to caller)
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    function isOptionalString(data, field, maxLen) {
+      return !(field in data) || (data[field] is string && data[field].size() <= maxLen);
+    }
+
+    function isValidCar(data) {
+      return hasRequiredFields([
+          'ownerId', 'carName', 'plateNumber', 'odometerKm',
+          'fastagBalance', 'createdAt', 'updatedAt'
+        ])
+        && hasOnlyAllowedFields([
+          'ownerId', 'carName', 'plateNumber', 'odometerKm', 'carImage',
+          'insurancePolicyNumber', 'insuranceExpiryDate', 'fastagNumber',
+          'fastagBalance', 'pucNumber', 'pucExpiryDate', 'rcFrontImage',
+          'rcBackImage', 'driverName', 'driverPhone', 'driverLicenseNumber',
+          'driverLicenseExpiryDate', 'driverLicenseImage', 'createdAt', 'updatedAt'
+        ])
+        && data.ownerId is string && data.ownerId.size() <= 128
+        && data.carName is string && data.carName.size() >= 1 && data.carName.size() <= 100
+        && data.plateNumber is string && data.plateNumber.size() >= 1 && data.plateNumber.size() <= 30
+        && data.odometerKm is number && data.odometerKm >= 0
+        && data.fastagBalance is number
+        && data.createdAt is string && data.createdAt.size() <= 40
+        && data.updatedAt is string && data.updatedAt.size() <= 40
+        && isOptionalString(data, 'carImage', 300000)
+        && isOptionalString(data, 'insurancePolicyNumber', 80)
+        && isOptionalString(data, 'insuranceExpiryDate', 20)
+        && isOptionalString(data, 'fastagNumber', 60)
+        && isOptionalString(data, 'pucNumber', 60)
+        && isOptionalString(data, 'pucExpiryDate', 20)
+        && isOptionalString(data, 'rcFrontImage', 300000)
+        && isOptionalString(data, 'rcBackImage', 300000)
+        && isOptionalString(data, 'driverName', 100)
+        && isOptionalString(data, 'driverPhone', 30)
+        && isOptionalString(data, 'driverLicenseNumber', 60)
+        && isOptionalString(data, 'driverLicenseExpiryDate', 20)
+        && isOptionalString(data, 'driverLicenseImage', 300000);
+    }
+
+    function isValidServiceLog(data) {
+      return hasRequiredFields([
+          'ownerId', 'carId', 'serviceDate', 'odometerKm', 'oilChanged',
+          'oilChangeKm', 'nextOilChangeKm', 'cost', 'createdAt'
+        ])
+        && hasOnlyAllowedFields([
+          'ownerId', 'carId', 'serviceDate', 'odometerKm', 'oilChanged',
+          'oilChangeKm', 'nextOilChangeKm', 'partsReplaced', 'cost', 'notes', 'createdAt'
+        ])
+        && data.ownerId is string && data.ownerId.size() <= 128
+        && data.carId is string && data.carId.size() >= 1 && data.carId.size() <= 128
+        && data.serviceDate is string && data.serviceDate.size() >= 1 && data.serviceDate.size() <= 20
+        && data.odometerKm is number && data.odometerKm >= 0
+        && data.oilChanged is bool
+        && data.oilChangeKm is number && data.oilChangeKm >= 0
+        && data.nextOilChangeKm is number && data.nextOilChangeKm >= 0
+        && data.cost is number && data.cost >= 0
+        && data.createdAt is string && data.createdAt.size() <= 40
+        && isOptionalString(data, 'partsReplaced', 1000)
+        && isOptionalString(data, 'notes', 1000);
+    }
+
+    function isValidFuelLog(data) {
+      return hasRequiredFields([
+          'ownerId', 'carId', 'fillDate', 'odometerKm', 'liters', 'cost', 'createdAt'
+        ])
+        && hasOnlyAllowedFields([
+          'ownerId', 'carId', 'fillDate', 'odometerKm', 'liters', 'cost', 'notes', 'createdAt'
+        ])
+        && data.ownerId is string && data.ownerId.size() <= 128
+        && data.carId is string && data.carId.size() >= 1 && data.carId.size() <= 128
+        && data.fillDate is string && data.fillDate.size() >= 1 && data.fillDate.size() <= 20
+        && data.odometerKm is number && data.odometerKm >= 0
+        && data.liters is number && data.liters > 0
+        && data.cost is number && data.cost >= 0
+        && data.createdAt is string && data.createdAt.size() <= 40
+        && isOptionalString(data, 'notes', 500);
+    }
+
+    match /cars/{carId} {
+      allow get, list: if isAuthenticated() && resource.data.ownerId == request.auth.uid;
+      allow create: if isAuthenticated()
+        && request.resource.data.ownerId == request.auth.uid
+        && isValidCar(request.resource.data);
+      allow update: if isAuthenticated()
+        && resource.data.ownerId == request.auth.uid
+        && isValidCar(request.resource.data)
+        && areImmutableFieldsUnchanged(['ownerId', 'createdAt']);
+      allow delete: if isAuthenticated() && resource.data.ownerId == request.auth.uid;
+    }
+
+    match /serviceLogs/{logId} {
+      allow get, list: if isAuthenticated() && resource.data.ownerId == request.auth.uid;
+      allow create: if isAuthenticated()
+        && request.resource.data.ownerId == request.auth.uid
+        && isValidServiceLog(request.resource.data)
+        && exists(/databases/$(database)/documents/cars/$(request.resource.data.carId))
+        && get(/databases/$(database)/documents/cars/$(request.resource.data.carId)).data.ownerId == request.auth.uid;
+      allow update: if isAuthenticated()
+        && resource.data.ownerId == request.auth.uid
+        && isValidServiceLog(request.resource.data)
+        && areImmutableFieldsUnchanged(['ownerId', 'carId', 'createdAt']);
+      allow delete: if isAuthenticated() && resource.data.ownerId == request.auth.uid;
+    }
+
+    match /fuelLogs/{logId} {
+      allow get, list: if isAuthenticated() && resource.data.ownerId == request.auth.uid;
+      allow create: if isAuthenticated()
+        && request.resource.data.ownerId == request.auth.uid
+        && isValidFuelLog(request.resource.data)
+        && exists(/databases/$(database)/documents/cars/$(request.resource.data.carId))
+        && get(/databases/$(database)/documents/cars/$(request.resource.data.carId)).data.ownerId == request.auth.uid;
+      allow update: if isAuthenticated()
+        && resource.data.ownerId == request.auth.uid
+        && isValidFuelLog(request.resource.data)
+        && areImmutableFieldsUnchanged(['ownerId', 'carId', 'createdAt']);
+      allow delete: if isAuthenticated() && resource.data.ownerId == request.auth.uid;
+    }
+  }
+}

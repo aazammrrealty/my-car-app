@@ -1,0 +1,17 @@
+{
+  "name": "My Car — Aazam MR",
+  "short_name": "My Car",
+  "description": "Complete vehicle details, documents, FASTag balance, servicing & oil change tracker, and driver info.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

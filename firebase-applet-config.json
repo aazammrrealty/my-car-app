@@ -1,0 +1,16 @@
+{
+  "version": "2",
+  "projectNumber": "684397804139",
+  "projectId": "winged-earth-7tpdm",
+  "appId": "1:684397804139:web:f842eca50b739d2b79cf2e",
+  "realtimeDatabaseInstanceUri": "",
+  "realtimeDatabaseUrl": "",
+  "storageBucket": "winged-earth-7tpdm.firebasestorage.app",
+  "locationId": "",
+  "apiKey": "AIzaSyDwRGgRyJbOv1Q2PuSm0zRVVC4ufan4BCg",
+  "authDomain": "winged-earth-7tpdm.firebaseapp.com",
+  "messagingSenderId": "684397804139",
+  "measurementId": "",
+  "recaptchaSiteKey": "",
+  "firestoreDatabaseId": "my-car-db"
+}
