@@ -21,7 +21,9 @@ import {
   BellRing,
   Calendar,
   Car,
+  Check,
   CheckCircle2,
+  Copy,
   CreditCard,
   Droplets,
   ExternalLink,
@@ -100,6 +102,7 @@ export default function App() {
 
   const [fastagEditCar, setFastagEditCar] = useState<CarRecord | null>(null);
   const [fastagInput, setFastagInput] = useState('');
+  const [copiedFastag, setCopiedFastag] = useState(false);
   const [lightbox, setLightbox] = useState<{ src: string; title: string } | null>(null);
   const [authNotice, setAuthNotice] = useState<string | null>(null);
   const [showExternalBrowserLink, setShowExternalBrowserLink] = useState(false);
@@ -459,11 +462,11 @@ export default function App() {
       {/* Header: Royal Blue + Golden Yellow + Circular Logo */}
       <header className="sticky top-0 z-30 border-b-4 border-yellow-400 bg-blue-900 text-white shadow-md pt-[env(safe-area-inset-top)]">
         <div className="mx-auto flex max-w-4xl items-center justify-between px-4 py-3">
-          <div className="flex items-center gap-3.5 min-w-0">
+          <div className="flex items-center gap-3 min-w-0">
             <img
-              src="/logo.png"
+              src="/logo.png?v=3"
               alt="Aazam MR Logo"
-              className="h-14 w-14 rounded-full object-cover shadow-md shrink-0 bg-yellow-400 border-2 border-white"
+              className="h-12 w-12 rounded-full object-contain shadow-md shrink-0"
             />
             <div className="min-w-0">
               <h1 className="text-2xl font-black leading-tight tracking-tight truncate">
@@ -752,147 +755,124 @@ export default function App() {
               </div>
             </section>
 
-            {/* SECTION 2: COMPACT BENTO — FASTAG, INSURANCE & PUC */}
-            <section className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              {/* FASTag */}
-              <div className="rounded-2xl border border-blue-200 bg-white p-4 shadow-xs flex flex-col justify-between gap-2.5">
-                <div className="flex items-center justify-between">
-                  <span className="inline-flex items-center gap-1.5 text-sm font-extrabold text-blue-950">
-                    <CreditCard className="h-4 w-4 text-blue-700" />
+            {/* SECTION 2: ACTIVE FASTAG */}
+            <section className="rounded-2xl border border-blue-200 bg-white p-4 shadow-xs space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <CreditCard className="h-5 w-5 text-blue-700" />
+                  <h3 className="text-base font-extrabold text-blue-950">
                     Active FASTag
-                  </span>
-                  <span className="rounded-full bg-yellow-300 px-2.5 py-0.5 text-xs font-extrabold text-blue-950">
-                    Balance
-                  </span>
+                  </h3>
                 </div>
-                <div>
-                  <p className="text-2xl font-black text-blue-800">
-                    {formatCurrencyINR(selectedCar.fastagBalance)}
+                <span className="text-2xl font-black text-blue-800">
+                  {formatCurrencyINR(selectedCar.fastagBalance)}
+                </span>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-blue-50/70 border border-blue-100 px-3 py-2">
+                <div className="min-w-0">
+                  <p className="text-xs font-semibold uppercase text-slate-500">
+                    FASTag Number
                   </p>
-                  <p className="text-sm font-semibold text-slate-600 break-all mt-0.5">
-                    Tag: {selectedCar.fastagNumber || 'Not set'}
+                  <p className="text-base font-bold text-blue-950 break-all">
+                    {selectedCar.fastagNumber || 'Not set — tap Edit to add'}
                   </p>
                 </div>
+                {selectedCar.fastagNumber && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      void navigator.clipboard?.writeText(selectedCar.fastagNumber);
+                      setCopiedFastag(true);
+                      setTimeout(() => setCopiedFastag(false), 2000);
+                    }}
+                    className="inline-flex items-center gap-1 rounded-lg bg-white border border-blue-200 px-2.5 py-1.5 text-xs font-bold text-blue-800 hover:bg-blue-50 shrink-0"
+                  >
+                    {copiedFastag ? (
+                      <>
+                        <Check className="h-3.5 w-3.5 text-emerald-600" />
+                        Copied
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="h-3.5 w-3.5" />
+                        Copy No.
+                      </>
+                    )}
+                  </button>
+                )}
+              </div>
+
+              <div className="grid grid-cols-2 gap-2">
                 <button
                   type="button"
                   onClick={() => {
                     setFastagEditCar(selectedCar);
                     setFastagInput(String(selectedCar.fastagBalance || 0));
                   }}
-                  className="w-full rounded-xl bg-yellow-400 py-2 text-sm font-extrabold text-blue-950 hover:bg-yellow-300"
+                  className="rounded-xl bg-yellow-400 py-2.5 text-sm font-extrabold text-blue-950 hover:bg-yellow-300"
                 >
                   Update Balance
                 </button>
+                <a
+                  href="https://www.npci.org.in/what-we-do/netc-fastag/check-your-fastag-status"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-blue-50 border border-blue-200 py-2.5 text-sm font-bold text-blue-800 hover:bg-blue-100"
+                >
+                  <ExternalLink className="h-4 w-4" />
+                  Check Online
+                </a>
               </div>
+            </section>
 
+            {/* SECTION 3: INSURANCE & PUC SIDE BY SIDE */}
+            <section className="grid grid-cols-2 gap-2.5">
               {/* Insurance */}
-              <div className="rounded-2xl border border-blue-200 bg-white p-4 shadow-xs space-y-2">
-                <div className="flex items-center justify-between gap-1">
-                  <span className="inline-flex items-center gap-1.5 text-sm font-extrabold text-blue-950">
-                    <ShieldCheck className="h-4 w-4 text-blue-700" />
+              <div className="rounded-2xl border border-blue-200 bg-white p-3 sm:p-4 shadow-xs space-y-2">
+                <div className="flex flex-wrap items-center justify-between gap-1">
+                  <span className="inline-flex items-center gap-1 text-sm font-extrabold text-blue-950">
+                    <ShieldCheck className="h-4 w-4 text-blue-700 shrink-0" />
                     Insurance
                   </span>
                   <StatusBadge {...insInfo} />
                 </div>
                 <div>
                   <p className="text-xs font-semibold uppercase text-slate-500">Policy No.</p>
-                  <p className="text-base font-bold text-slate-900 break-all">
+                  <p className="text-sm sm:text-base font-bold text-slate-900 break-all">
                     {selectedCar.insurancePolicyNumber || 'Not set'}
                   </p>
                 </div>
                 <div>
-                  <p className="text-xs font-semibold uppercase text-slate-500">Expiry Date</p>
-                  <p className="text-base font-bold text-blue-900">
+                  <p className="text-xs font-semibold uppercase text-slate-500">Expiry</p>
+                  <p className="text-sm sm:text-base font-bold text-blue-900">
                     {selectedCar.insuranceExpiryDate || 'Not set'}
                   </p>
                 </div>
               </div>
 
               {/* PUC */}
-              <div className="rounded-2xl border border-blue-200 bg-white p-4 shadow-xs space-y-2">
-                <div className="flex items-center justify-between gap-1">
-                  <span className="inline-flex items-center gap-1.5 text-sm font-extrabold text-blue-950">
-                    <Fuel className="h-4 w-4 text-blue-700" />
+              <div className="rounded-2xl border border-blue-200 bg-white p-3 sm:p-4 shadow-xs space-y-2">
+                <div className="flex flex-wrap items-center justify-between gap-1">
+                  <span className="inline-flex items-center gap-1 text-sm font-extrabold text-blue-950">
+                    <Fuel className="h-4 w-4 text-blue-700 shrink-0" />
                     PUC
                   </span>
                   <StatusBadge {...pucInfo} />
                 </div>
                 <div>
                   <p className="text-xs font-semibold uppercase text-slate-500">PUC No.</p>
-                  <p className="text-base font-bold text-slate-900 break-all">
+                  <p className="text-sm sm:text-base font-bold text-slate-900 break-all">
                     {selectedCar.pucNumber || 'Not set'}
                   </p>
                 </div>
                 <div>
-                  <p className="text-xs font-semibold uppercase text-slate-500">Expiry Date</p>
-                  <p className="text-base font-bold text-blue-900">
+                  <p className="text-xs font-semibold uppercase text-slate-500">Expiry</p>
+                  <p className="text-sm sm:text-base font-bold text-blue-900">
                     {selectedCar.pucExpiryDate || 'Not set'}
                   </p>
                 </div>
               </div>
-            </section>
-
-            {/* SECTION 3: CAR RC NUMBER & OPTIONAL RC IMAGES */}
-            <section className="rounded-2xl border border-blue-200 bg-white p-4 shadow-xs space-y-3">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-2">
-                  <FileText className="h-5 w-5 text-blue-700" />
-                  <h3 className="text-base font-extrabold text-blue-950">
-                    Car RC Details
-                  </h3>
-                </div>
-                <div className="flex items-center gap-3">
-                  <span className="rounded-xl bg-blue-50 border border-blue-200 px-3 py-1 text-sm font-bold text-blue-950">
-                    RC No: {selectedCar.rcNumber || 'Not set'}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setEditingCar(selectedCar);
-                      setShowCarModal(true);
-                    }}
-                    className="text-sm font-bold text-blue-700 hover:underline"
-                  >
-                    Edit RC
-                  </button>
-                </div>
-              </div>
-
-              {(selectedCar.rcFrontImage || selectedCar.rcBackImage) ? (
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {[
-                    { label: 'RC Front', src: selectedCar.rcFrontImage },
-                    { label: 'RC Back', src: selectedCar.rcBackImage },
-                  ]
-                    .filter((d) => Boolean(d.src))
-                    .map((docImg) => (
-                      <button
-                        key={docImg.label}
-                        type="button"
-                        onClick={() =>
-                          setLightbox({
-                            src: docImg.src,
-                            title: `${selectedCar.carName} — ${docImg.label}`,
-                          })
-                        }
-                        className="rounded-xl border border-blue-200 bg-blue-50/40 overflow-hidden text-left"
-                      >
-                        <p className="px-3 py-1.5 text-sm font-bold text-blue-950 border-b border-blue-100 bg-white">
-                          {docImg.label} (Tap to zoom)
-                        </p>
-                        <img
-                          src={docImg.src}
-                          alt={docImg.label}
-                          className="h-36 w-full object-cover"
-                        />
-                      </button>
-                    ))}
-                </div>
-              ) : (
-                <p className="text-sm text-slate-600">
-                  RC Front & Back images are optional — tap <strong>Edit RC</strong> if you want to attach photos.
-                </p>
-              )}
             </section>
 
             {/* SECTION 4: SERVICING & OIL CHANGE */}
@@ -1096,7 +1076,70 @@ export default function App() {
               )}
             </section>
 
-            {/* SECTION 6: DRIVER DETAILS */}
+            {/* SECTION 6: CAR RC NUMBER & OPTIONAL RC IMAGES */}
+            <section className="rounded-2xl border border-blue-200 bg-white p-4 shadow-xs space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <FileText className="h-5 w-5 text-blue-700" />
+                  <h3 className="text-base font-extrabold text-blue-950">
+                    Car RC Details
+                  </h3>
+                </div>
+                <div className="flex items-center gap-3">
+                  <span className="rounded-xl bg-blue-50 border border-blue-200 px-3 py-1 text-sm font-bold text-blue-950">
+                    RC No: {selectedCar.rcNumber || 'Not set'}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setEditingCar(selectedCar);
+                      setShowCarModal(true);
+                    }}
+                    className="text-sm font-bold text-blue-700 hover:underline"
+                  >
+                    Edit RC
+                  </button>
+                </div>
+              </div>
+
+              {(selectedCar.rcFrontImage || selectedCar.rcBackImage) ? (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {[
+                    { label: 'RC Front', src: selectedCar.rcFrontImage },
+                    { label: 'RC Back', src: selectedCar.rcBackImage },
+                  ]
+                    .filter((d) => Boolean(d.src))
+                    .map((docImg) => (
+                      <button
+                        key={docImg.label}
+                        type="button"
+                        onClick={() =>
+                          setLightbox({
+                            src: docImg.src,
+                            title: `${selectedCar.carName} — ${docImg.label}`,
+                          })
+                        }
+                        className="rounded-xl border border-blue-200 bg-blue-50/40 overflow-hidden text-left"
+                      >
+                        <p className="px-3 py-1.5 text-sm font-bold text-blue-950 border-b border-blue-100 bg-white">
+                          {docImg.label} (Tap to zoom)
+                        </p>
+                        <img
+                          src={docImg.src}
+                          alt={docImg.label}
+                          className="h-36 w-full object-cover"
+                        />
+                      </button>
+                    ))}
+                </div>
+              ) : (
+                <p className="text-sm text-slate-600">
+                  RC Front &amp; Back images are optional — tap <strong>Edit RC</strong> if you want to attach photos.
+                </p>
+              )}
+            </section>
+
+            {/* SECTION 7: DRIVER DETAILS */}
             <section className="rounded-2xl border border-blue-200 bg-white p-4 shadow-xs space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2.5">
@@ -1237,6 +1280,20 @@ export default function App() {
                 onChange={(e) => setFastagInput(e.target.value)}
                 className="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-base font-bold focus:border-blue-600 focus:outline-none"
               />
+              <div className="mt-2 flex gap-2">
+                {[500, 1000, -100].map((delta) => (
+                  <button
+                    key={delta}
+                    type="button"
+                    onClick={() =>
+                      setFastagInput(String((Number(fastagInput) || 0) + delta))
+                    }
+                    className="flex-1 rounded-lg bg-blue-50 border border-blue-200 py-1.5 text-xs font-extrabold text-blue-900 hover:bg-blue-100"
+                  >
+                    {delta > 0 ? `+₹${delta}` : `-₹${Math.abs(delta)}`}
+                  </button>
+                ))}
+              </div>
             </div>
             <div className="flex justify-end gap-2">
               <button
