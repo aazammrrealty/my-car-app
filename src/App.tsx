@@ -132,6 +132,10 @@ export default function App() {
 
       setUser(currentUser);
       setAuthReady(true);
+      if (currentUser) {
+        setAuthNotice(null);
+        setShowExternalBrowserLink(false);
+      }
 
       if (!currentUser) {
         setCars([]);
@@ -450,19 +454,19 @@ export default function App() {
   return (
     <div className="min-h-screen bg-blue-50/50 pb-12 text-slate-900">
       {/* Header: Royal Blue + Golden Yellow + Circular Logo */}
-      <header className="sticky top-0 z-30 border-b-4 border-yellow-400 bg-blue-900 text-white shadow-md">
-        <div className="mx-auto flex max-w-4xl items-center justify-between px-4 py-2.5">
-          <div className="flex items-center gap-3 min-w-0">
+      <header className="sticky top-0 z-30 border-b-4 border-yellow-400 bg-blue-900 text-white shadow-md pt-[env(safe-area-inset-top)]">
+        <div className="mx-auto flex max-w-4xl items-center justify-between px-4 py-3">
+          <div className="flex items-center gap-3.5 min-w-0">
             <img
               src="/logo.png"
               alt="Aazam MR Logo"
-              className="h-12 w-12 rounded-full object-cover shadow-md shrink-0 bg-white"
+              className="h-14 w-14 rounded-full object-cover shadow-md shrink-0 bg-yellow-400 border-2 border-white"
             />
             <div className="min-w-0">
-              <h1 className="text-xl font-extrabold leading-tight tracking-tight truncate">
+              <h1 className="text-2xl font-black leading-tight tracking-tight truncate">
                 My Car
               </h1>
-              <p className="text-xs font-semibold text-yellow-300 truncate">
+              <p className="text-sm font-bold text-yellow-300 truncate">
                 Aazam MR • Vehicle Hub
               </p>
             </div>
@@ -477,28 +481,28 @@ export default function App() {
                     setEditingCar(null);
                     setShowCarModal(true);
                   }}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-yellow-400 px-3.5 py-2 text-sm font-extrabold text-blue-950 shadow-sm hover:bg-yellow-300"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-yellow-400 px-4 py-2.5 text-base font-extrabold text-blue-950 shadow-sm hover:bg-yellow-300"
                 >
-                  <Plus className="h-4 w-4" />
+                  <Plus className="h-5 w-5" />
                   <span>Add Car</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => signOut(auth)}
-                  className="rounded-xl bg-white/15 p-2.5 text-white hover:bg-white/25"
+                  className="rounded-xl bg-white/15 p-3 text-white hover:bg-white/25"
                   title={`Signed in as ${user.email || 'User'} — Sign out`}
                   aria-label="Sign out"
                 >
-                  <LogOut className="h-4 w-4" />
+                  <LogOut className="h-5 w-5" />
                 </button>
               </>
             ) : (
               <button
                 type="button"
                 onClick={() => void ensureSignedIn()}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-yellow-400 px-4 py-2 text-sm font-extrabold text-blue-950 shadow-sm hover:bg-yellow-300"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-yellow-400 px-4 py-2.5 text-base font-extrabold text-blue-950 shadow-sm hover:bg-yellow-300"
               >
-                <LogIn className="h-4 w-4" />
+                <LogIn className="h-5 w-5" />
                 <span>Sign in</span>
               </button>
             )}
